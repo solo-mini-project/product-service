@@ -1,0 +1,29 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: product-service
+  config:
+    import: optional:configserver:http://34.126.135.232:8888
+  datasource:
+    url: jdbc:postgresql://34.126.135.232:5432/postgres
+    username: postgres
+    password: 123
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          issuer-uri: https://auth.kimleang.space/auth/realms/my-realm
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+eureka:
+  client:
+    service-url:
+      defaultZone: http://34.126.135.232:8761/eureka/
+server:
+  port: 8082

@@ -1,0 +1,16 @@
+package org.example.productservice.client;
+
+import org.example.productservice.model.dto.response.ApiResponse;
+import org.example.productservice.model.dto.response.AppUserResponse;
+import org.example.productservice.model.dto.response.CategoryResponse;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.UUID;
+
+@FeignClient(name = "category-service", path = "/api/v1/categories")
+public interface CategoryClient {
+    @GetMapping("{id}")
+    ApiResponse<CategoryResponse> getCategoryById(@PathVariable UUID id );
+}
